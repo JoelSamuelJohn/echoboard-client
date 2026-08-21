@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-base: #0B0E14;
+  --color-surface: #131722;
+  --color-hairline: #232838;
+
+  --color-text-primary: #E6E9F0;
+  --color-text-muted: #8B92A8;
+
+  --color-signal: #5EEAD4;
+
+  --color-status-new: #F59E0B;
+  --color-status-new-bg: #3A2A0F;
+  --color-status-inreview: #A78BFA;
+  --color-status-inreview-bg: #2A2140;
+  --color-status-inprogress: #818CF8;
+  --color-status-inprogress-bg: #241F3D;
+  --color-status-resolved: #34D399;
+  --color-status-resolved-bg: #0F2A1F;
+  --color-status-closed: #6B7280;
+  --color-status-closed-bg: #1F2229;
+  --color-status-duplicate: #FB7185;
+  --color-status-duplicate-bg: #3A1620;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-hairline);
+  border-radius: 999px;
+  border: 2px solid var(--color-surface);
+  background-clip: padding-box;
+  box-shadow: 0 0 4px 0 rgba(94, 234, 212, 0.15);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-signal);
+  box-shadow: 0 0 8px 1px rgba(94, 234, 212, 0.45);
+  background-clip: padding-box;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-hairline) var(--color-surface);
+}
+
+@keyframes ring-pulse-slow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+}
+.animate-ring-pulse-slow { animation: ring-pulse-slow 4s ease-in-out infinite; }
+
+@keyframes fade-up-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up-in {
+  animation: fade-up-in 0.6s ease-out both;
+}
